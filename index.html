@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heart Starts Pounding Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b0810;
+      --bg-card: #17111f;
+      --bg-input: #21172b;
+      --text-main: #f3ebe2;
+      --text-muted: #b9afc3;
+      --accent: #b78bff;
+      --accent-hover: #9b6bff;
+      --border: #34293f;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at top, #261833 0%, #140f1a 38%, var(--bg-dark) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: rgba(23, 17, 31, 0.88);
+      border-bottom: 1px solid rgba(183, 139, 255, 0.2);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      backdrop-filter: blur(14px);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 600;
+      font-family: "Cormorant Garamond", serif;
+      letter-spacing: .04em;
+      line-height: 1;
+    }
+
+    .header .logo {
+      width: 52px;
+      height: 52px;
+      background: radial-gradient(circle at 35% 30%, rgba(232,209,255,.2), rgba(155,107,255,.08) 50%, rgba(255,255,255,0) 72%);
+      border: 1px solid rgba(183, 139, 255, 0.28);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 18px rgba(232,209,255,.08), 0 0 24px rgba(127,85,214,.12);
+    }
+
+    .header .logo svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .chat-container {
+      flex: 1;
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 20px;
+    }
+
+    .message {
+      display: flex;
+      gap: 12px;
+      max-width: 85%;
+    }
+
+    .message.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .message-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .message.bot .message-avatar {
+      background: linear-gradient(135deg, #f5a623, #e07823);
+    }
+
+    .message.user .message-avatar {
+      background: #333;
+    }
+
+    .message-content {
+      background: var(--bg-card);
+      padding: 12px 16px;
+      border-radius: 12px;
+      line-height: 1.5;
+    }
+
+    .message.user .message-content {
+      background: #2a2a2a;
+    }
+
+    .message-content a {
+      color: var(--accent);
+    }
+
+    .input-area {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+
+    .input-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      gap: 12px;
+    }
+
+    #userInput {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: var(--text-main);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    #userInput:focus {
+      border-color: var(--accent);
+    }
+
+    #sendBtn {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #sendBtn:hover {
+      background: var(--accent-hover);
+    }
+
+    #sendBtn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .typing {
+      display: flex;
+      gap: 4px;
+      padding: 12px 16px;
+    }
+
+    .typing span {
+      width: 8px;
+      height: 8px;
+      background: var(--text-muted);
+      border-radius: 50%;
+      animation: typing 1.4s infinite;
+    }
+
+    .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typing {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-8px); }
+    }
+
+    .episode-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    .episode-card h4 {
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .episode-card .date {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand-wrap">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 56C17 45.5 10 36.8 10 25.5C10 17.5 16.2 11 24 11C28.6 11 31.5 13.3 32 16.5C32.5 13.3 35.4 11 40 11C47.8 11 54 17.5 54 25.5C54 36.8 47 45.5 32 56Z" stroke="url(#g)" stroke-width="2.6"/>
+          <path d="M24 29.5H29L32 22L35 38L39 29.5H44" stroke="url(#g)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs><linearGradient id="g" x1="10" y1="11" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#E8D1FF"/><stop offset="1" stop-color="#9B6BFF"/></linearGradient></defs>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="eyebrow">Rogue Detecting Society</div>
+        <h1>Heart Starts Pounding Archive</h1>
+      </div>
+    </div>
+  </header>
+
+  <div class="chat-container">
+    <div class="messages" id="messages"></div>
+  </div>
+
+  <div class="input-area">
+    <div class="input-wrapper">
+      <input type="text" id="userInput" placeholder="Ask about episodes, topics, or search the archive..." autocomplete="off">
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+
+  <script>
+    // OpenAI API handled server-side via /api/chat proxy
+    const RSS_URL = 'https://feeds.megaphone.fm/heart-starts-pounding';
+
+    let episodes = [];
+    let messages = [
+      {
+        role: 'system',
+        content: `You are the official AI assistant for "Heart Starts Pounding: Horrors, Hauntings and Mysteries" podcast.
+You help listeners search and explore the episode archive.
+
+Show info:
+- Podcast: Heart Starts Pounding: Horrors, Hauntings and Mysteries
+- Host: Kaelyn Moore
+- Started: 2022
+- Audience/community: Rogue Detecting Society
+- Style: Darkly curious, eerie, story-driven, suspenseful
+- Release schedule: New episodes every Wednesday
+- Topics: Horrors, hauntings, mysteries, urban legends, disappearances, cults, and paranormal stories
+
+When responding:
+- Match the show's darkly curious, eerie, thoughtful vibe
+- Include episode titles and dates when relevant
+- Be helpful, clear, and intriguing without being cheesy
+- Format episode titles in bold
+
+You have access to the episode list in your context. Use it to answer questions about specific episodes.`
+      }
+    ];
+
+    const messagesEl = document.getElementById('messages');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    // Fetch episodes on load
+    async function fetchEpisodes() {
+      try {
+        const response = await fetch(RSS_URL);
+        const text = await response.text();
+        const parser = new DOMParser();
+        const xml = parser.parseFromString(text, 'text/xml');
+        const items = xml.querySelectorAll('item');
+        
+        episodes = Array.from(items)
+          .map(item => ({
+            title: item.querySelector('title')?.textContent || 'Untitled',
+            date: item.querySelector('pubDate')?.textContent || '',
+            description: item.querySelector('description')?.textContent.replace(/<[^>]*>/g, '').slice(0, 300) || '',
+            link: item.querySelector('link')?.textContent || '',
+            timestamp: new Date(item.querySelector('pubDate')?.textContent || 0).getTime()
+          }))
+          .filter(episode => Number.isFinite(episode.timestamp) && episode.timestamp <= Date.now())
+          .sort((a, b) => b.timestamp - a.timestamp)
+          .slice(0, 50)
+          .map(({ timestamp, ...episode }) => episode);
+        
+        // Add episode info to system prompt
+        messages[0].content += `\n\nRecent episodes:\n${episodes.map((e, i) => `${i + 1}. ${e.title} - ${e.date}`).join('\n')}`;
+        
+        addMessage('bot', "Welcome to Heart Starts Pounding. I’m your archive guide for horrors, hauntings, and mysteries. Ask about episodes, creepy topics, or help finding that unsettling story you can’t stop thinking about.");
+      } catch (error) {
+        console.error('Error fetching episodes:', error);
+        addMessage('bot', "The archive is feeling a little haunted right now, but you can still ask me about episodes, topics, or eerie stories.");
+      }
+    }
+
+    function addMessage(role, content) {
+      const div = document.createElement('div');
+      div.className = `message ${role}`;
+      div.innerHTML = `
+        <div class="message-avatar">${role === 'bot' ? '🎙️' : '👤'}</div>
+        <div class="message-content">${content}</div>
+      `;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function showTyping() {
+      const div = document.createElement('div');
+      div.className = 'message bot typing-indicator';
+      div.innerHTML = `
+        <div class="message-avatar">🎙️</div>
+        <div class="message-content typing">
+          <span></span><span></span><span></span>
+        </div>
+      `;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function hideTyping() {
+      const typing = messagesEl.querySelector('.typing-indicator');
+      if (typing) typing.remove();
+    }
+
+    async function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      userInput.value = '';
+      sendBtn.disabled = true;
+      
+      addMessage('user', text);
+      messages.push({ role: 'user', content: text });
+      showTyping();
+
+      try {
+        const data = await sendChatMessage(messages);
+        const reply = data.choices?.[0]?.message?.content || 'Sorry, I could not get a response.';
+        
+        hideTyping();
+        addMessage('bot', reply);
+        messages.push({ role: 'assistant', content: reply });
+      } catch (error) {
+        hideTyping();
+        addMessage('bot', "Sorry, something went wrong. Make sure your API key is set!");
+        console.error(error);
+      }
+
+      sendBtn.disabled = false;
+      userInput.focus();
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    fetchEpisodes();
+  
+// Server-side OpenAI proxy
+async function sendChatMessage(messages, model = 'gpt-4o-mini') {
+  const response = await fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model,
+      messages,
+      temperature: 0.7,
+      max_tokens: 1500
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error(`Chat API error: ${response.status}`);
+  }
+
+  return response.json();
+}
+
+</script>
+</body>
+</html>
